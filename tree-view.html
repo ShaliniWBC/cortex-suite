@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Explorer — Cortex Suite</title>
+  <style>
+    :root {
+      --bg-primary: #0a0e1a;
+      --bg-secondary: #0f1628;
+      --bg-card: #141830;
+      --accent: #D84A7A;
+      --accent-muted: rgba(216,74,122,0.3);
+      --teal: #00bcd4;
+      --teal-glow: rgba(0,188,212,0.5);
+      --amber: #ff9800;
+      --amber-glow: rgba(255,152,0,0.4);
+      --grey: #37474f;
+      --text-primary: #eceff1;
+      --text-secondary: #90a4ae;
+      --text-muted: #546e7a;
+      --panel-width: 380px;
+      --header-height: 64px;
+      --node-radius: 24;
+      --link-color: #c2185b;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* === HEADER === */
+    header {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: var(--header-height);
+      background: rgba(15,22,40,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+    }
+    .brand { display: flex; align-items: center; gap: 16px; }
+    .brand-logo {
+      font-size: 14px; font-weight: 700; color: var(--accent);
+      letter-spacing: 2px; text-transform: uppercase;
+    }
+    .brand-title {
+      font-size: 20px; font-weight: 600; letter-spacing: 1px;
+    }
+    .brand-divider {
+      width: 1px; height: 28px; background: rgba(255,255,255,0.15);
+    }
+
+    /* === PRODUCT SELECTOR === */
+    .product-selector { display: flex; gap: 6px; }
+    .product-btn {
+      padding: 6px 16px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.12);
+      background: transparent; color: var(--text-secondary); font-size: 13px;
+      cursor: pointer; transition: all 0.2s; white-space: nowrap;
+    }
+    .product-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .product-btn.active { background: var(--teal); color: #000; border-color: var(--teal); font-weight: 600; }
+
+    /* === CONTROLS === */
+    .controls { display: flex; align-items: center; gap: 12px; }
+    .filter-btn {
+      padding: 6px 16px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.12);
+      background: transparent; color: var(--text-secondary); font-size: 13px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .filter-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .filter-btn.active { background: var(--teal); color: #000; border-color: var(--teal); font-weight: 600; }
+    .search-box {
+      padding: 7px 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04); color: var(--text-primary);
+      font-size: 13px; width: 200px; outline: none; transition: border-color 0.2s;
+    }
+    .search-box:focus { border-color: var(--teal); }
+    .search-box::placeholder { color: var(--text-muted); }
+
+    /* === TREE CONTAINER === */
+    #tree-container {
+      position: absolute;
+      top: var(--header-height); left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at 50% 20%, #111830 0%, var(--bg-primary) 70%);
+    }
+    #tree-svg { width: 100%; height: 100%; cursor: grab; }
+    #tree-svg:active { cursor: grabbing; }
+
+    /* === SVG STYLES === */
+    .link {
+      fill: none;
+      stroke: var(--link-color);
+      stroke-opacity: 0.35;
+      stroke-width: 1.8;
+      transition: stroke-opacity 0.3s;
+    }
+    .link.highlighted { stroke-opacity: 0.8; stroke-width: 2.5; }
+
+    .node { cursor: pointer; }
+    .node circle {
+      stroke-width: 2.5;
+      transition: all 0.3s;
+    }
+    .node.shipped circle {
+      fill: rgba(0,188,212,0.15);
+      stroke: var(--teal);
+      filter: drop-shadow(0 0 8px var(--teal-glow));
+    }
+    .node.in-progress circle {
+      fill: rgba(255,152,0,0.15);
+      stroke: var(--amber);
+      filter: drop-shadow(0 0 8px var(--amber-glow));
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .node.backlog circle {
+      fill: rgba(55,71,79,0.06);
+      stroke: rgba(144,164,174,0.25);
+      stroke-dasharray: 3 4;
+      opacity: 0.4;
+    }
+    .node.backlog .label { opacity: 0.35; }
+    .node.backlog .icon { opacity: 0.35; }
+    .node.backlog:hover circle { opacity: 0.7; }
+    .node:hover circle {
+      stroke-width: 3.5;
+      filter: drop-shadow(0 0 14px var(--teal-glow)) !important;
+    }
+    .node .icon { font-size: 18px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    .node .label {
+      fill: var(--text-primary); font-size: 11px; text-anchor: middle;
+      font-weight: 500; pointer-events: none;
+    }
+    .node .badge {
+      font-size: 14px; font-weight: 700; text-anchor: middle;
+      dominant-baseline: central; pointer-events: none;
+    }
+    .node.dimmed circle { opacity: 0.15; }
+    .node.dimmed .label { opacity: 0.15; }
+    .node.dimmed .icon { opacity: 0.15; }
+    .node.search-match circle {
+      stroke: #fff !important;
+      stroke-width: 3.5;
+      filter: drop-shadow(0 0 16px rgba(255,255,255,0.6)) !important;
+    }
+
+    @keyframes pulse {
+      0%, 100% { stroke-opacity: 1; }
+      50% { stroke-opacity: 0.4; }
+    }
+
+    /* === DETAIL PANEL === */
+    #detail-panel {
+      position: fixed; top: var(--header-height); right: 0; bottom: 0;
+      width: var(--panel-width);
+      background: rgba(20,24,48,0.92);
+      backdrop-filter: blur(16px);
+      border-left: 1px solid rgba(255,255,255,0.08);
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+      z-index: 90;
+      overflow-y: auto;
+      padding: 28px 24px;
+    }
+    #detail-panel.open { transform: translateX(0); }
+    .panel-close {
+      position: absolute; top: 16px; right: 16px;
+      background: none; border: none; color: var(--text-muted);
+      font-size: 22px; cursor: pointer; width: 32px; height: 32px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .panel-close:hover { background: rgba(255,255,255,0.08); color: var(--text-primary); }
+    .panel-icon { font-size: 36px; margin-bottom: 12px; }
+    .panel-name { font-size: 20px; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.5px; }
+    .panel-status {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 12px; font-size: 11px;
+      font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+    .panel-status.shipped { background: rgba(0,188,212,0.15); color: var(--teal); }
+    .panel-status.in-progress { background: rgba(255,152,0,0.15); color: var(--amber); }
+    .panel-status.backlog { background: rgba(55,71,79,0.15); color: var(--text-muted); }
+    .panel-status-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .panel-status.shipped .panel-status-dot { background: var(--teal); }
+    .panel-status.in-progress .panel-status-dot { background: var(--amber); }
+    .panel-status.backlog .panel-status-dot { background: rgba(144,164,174,0.3); }
+    .panel-divider { height: 1px; background: rgba(255,255,255,0.06); margin: 16px 0; }
+    .panel-section-title {
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 8px;
+    }
+    .panel-desc { font-size: 14px; line-height: 1.65; color: var(--text-secondary); }
+    .panel-meta { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .panel-meta span { color: var(--teal); font-family: 'Cascadia Code', 'Fira Code', monospace; font-size: 11px; }
+    .panel-children { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .panel-child-tag {
+      padding: 3px 10px; border-radius: 12px; font-size: 11px;
+      background: rgba(255,255,255,0.06); color: var(--text-secondary);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .panel-ddo { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .panel-ddo span { color: var(--amber); }
+
+    /* === LEGEND === */
+    #legend {
+      position: fixed; bottom: 20px; right: 20px;
+      background: rgba(20,24,48,0.85); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 16px 20px; z-index: 80;
+      transition: transform 0.35s;
+    }
+    #legend.panel-open { transform: translateX(calc(-1 * var(--panel-width))); }
+    .legend-title {
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 10px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .legend-item:last-child { margin-bottom: 0; }
+    .legend-circle {
+      width: 14px; height: 14px; border-radius: 50%; border: 2px solid;
+      flex-shrink: 0;
+    }
+    .legend-circle.shipped { border-color: var(--teal); background: rgba(0,188,212,0.2); }
+    .legend-circle.in-progress { border-color: var(--amber); background: rgba(255,152,0,0.2); }
+    .legend-circle.backlog { border-color: rgba(144,164,174,0.25); border-style: dashed; opacity: 0.4; }
+    .legend-label { font-size: 12px; color: var(--text-secondary); }
+
+    /* === WELCOME OVERLAY === */
+    #welcome {
+      position: fixed; inset: 0; z-index: 200;
+      background: var(--bg-primary);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s;
+    }
+    #welcome.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .welcome-icon { font-size: 72px; margin-bottom: 24px; }
+    .welcome-title { font-size: 36px; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; }
+    .welcome-sub { font-size: 16px; color: var(--text-secondary); margin-bottom: 40px; max-width: 520px; text-align: center; line-height: 1.6; }
+    .welcome-btn {
+      padding: 14px 40px; border-radius: 28px; border: none;
+      background: var(--teal); color: #000; font-size: 15px; font-weight: 600;
+      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .welcome-btn:hover { transform: scale(1.05); box-shadow: 0 0 30px var(--teal-glow); }
+
+    /* === TOOLTIP === */
+    #tooltip {
+      position: fixed; padding: 8px 14px; border-radius: 8px;
+      background: rgba(20,24,48,0.95); border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text-primary); font-size: 12px; pointer-events: none;
+      opacity: 0; transition: opacity 0.15s; z-index: 150;
+      max-width: 300px;
+    }
+    #tooltip.visible { opacity: 1; }
+
+    /* === ZOOM CONTROLS === */
+    .zoom-controls {
+      position: fixed; bottom: 20px; left: 20px; display: flex; flex-direction: column; gap: 4px; z-index: 80;
+    }
+    .zoom-btn {
+      width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(20,24,48,0.85); color: var(--text-secondary);
+      font-size: 18px; cursor: pointer; display: flex; align-items: center;
+      justify-content: center; transition: all 0.2s; backdrop-filter: blur(8px);
+    }
+    .zoom-btn:hover { background: rgba(40,50,80,0.9); color: var(--text-primary); }
+
+    /* === STATS BAR === */
+    .stats {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 24px; padding: 8px 20px; border-radius: 20px;
+      background: rgba(20,24,48,0.7); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.06); z-index: 80;
+    }
+    .stat { font-size: 12px; color: var(--text-muted); }
+    .stat strong { color: var(--teal); font-weight: 600; }
+
+    /* === BACK LINK === */
+    .back-link {
+      color: var(--text-muted); text-decoration: none; font-size: 13px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--text-primary); }
+  </style>
+</head>
+<body>
+
+  <!-- Welcome Overlay -->
+  <div id="welcome">
+    <div class="welcome-icon" id="welcome-icon">🧠</div>
+    <div class="welcome-title" id="welcome-title">Customer Cortex</div>
+    <div class="welcome-sub" id="welcome-sub">
+      An interactive product tree showing every feature, score, and attribute.
+      Click nodes to explore, zoom and pan to navigate.
+    </div>
+    <button class="welcome-btn" onclick="dismissWelcome()">Explore the Tree</button>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <a href="index.html" class="back-link" target="_top">← Back</a>
+      <div class="brand-divider"></div>
+      <div class="brand-logo">Cortex</div>
+      <div class="brand-divider"></div>
+      <div class="brand-title" id="header-title">Customer Cortex</div>
+    </div>
+    <div class="product-selector">
+      <button class="product-btn active" data-product="cc">🧠 Customer Cortex</button>
+      <button class="product-btn" data-product="ci">💬 Interactions</button>
+      <button class="product-btn" data-product="tc">💳 Transcat</button>
+    </div>
+    <div class="controls">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="shipped">Shipped</button>
+      <button class="filter-btn" data-filter="in-progress">In Progress</button>
+      <button class="filter-btn" data-filter="backlog">Backlog</button>
+      <input class="search-box" type="text" placeholder="🔍  Search features..." id="search-input">
+    </div>
+  </header>
+
+  <!-- Tree -->
+  <div id="tree-container">
+    <svg id="tree-svg"></svg>
+  </div>
+
+  <!-- Detail Panel -->
+  <div id="detail-panel">
+    <button class="panel-close" onclick="closePanel()">✕</button>
+    <div class="panel-icon" id="panel-icon"></div>
+    <div class="panel-name" id="panel-name"></div>
+    <div class="panel-status shipped" id="panel-status">
+      <div class="panel-status-dot"></div>
+      <span id="panel-status-text">SHIPPED</span>
+    </div>
+    <div class="panel-divider"></div>
+    <div class="panel-section-title">Description</div>
+    <div class="panel-desc" id="panel-desc"></div>
+    <div class="panel-divider" id="panel-tech-divider"></div>
+    <div id="panel-tech">
+      <div class="panel-section-title">Technical Details</div>
+      <div class="panel-meta">Table: <span id="panel-table">—</span></div>
+      <div class="panel-meta">Column: <span id="panel-column">—</span></div>
+    </div>
+    <div class="panel-divider" id="panel-ddo-divider"></div>
+    <div class="panel-ddo">Owner: <span id="panel-ddo"></span></div>
+    <div class="panel-divider" id="panel-children-divider"></div>
+    <div id="panel-children-section">
+      <div class="panel-section-title" id="panel-children-title">Contains</div>
+      <div class="panel-children" id="panel-children"></div>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div id="legend">
+    <div class="legend-title">Tree Key</div>
+    <div class="legend-item"><div class="legend-circle shipped"></div><span class="legend-label">Shipped</span></div>
+    <div class="legend-item"><div class="legend-circle in-progress"></div><span class="legend-label">In Progress</span></div>
+    <div class="legend-item"><div class="legend-circle backlog"></div><span class="legend-label">Backlog</span></div>
+  </div>
+
+  <!-- Zoom Controls -->
+  <div class="zoom-controls">
+    <button class="zoom-btn" onclick="zoomIn()" title="Zoom in">+</button>
+    <button class="zoom-btn" onclick="zoomOut()" title="Zoom out">−</button>
+    <button class="zoom-btn" onclick="resetZoom()" title="Reset view" style="font-size:13px">⟳</button>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat"><strong id="stat-total">0</strong> features</div>
+    <div class="stat"><strong id="stat-visible">0</strong> visible</div>
+    <div class="stat"><strong id="stat-depth">0</strong> levels deep</div>
+  </div>
+
+  <!-- Tooltip -->
+  <div id="tooltip"></div>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="js/data/tree-data.js"></script>
+  <script>
+    // ========================
+    // CONFIGURATION
+    // ========================
+    const NODE_RADIUS = 24;
+    const NODE_SPACING_X = 160;
+    const NODE_SPACING_Y = 120;
+    const INITIAL_DEPTH = 2;
+    const TRANSITION_MS = 500;
+
+    const ICON_MAP = {
+      // Customer Cortex
+      'Customer Cortex': '🧠',
+      'Core Profile': '👤',
+      'Financial Profile': '💰',
+      'Product Profile': '💳',
+      'Risk Profile': '🛡️',
+      'Segmentations': '📊',
+      'Customer Insights': '🔍',
+      'Product Insights': '📈',
+      'Predictive Insights': '🤖',
+      'Cross Sell': '🎯',
+      'Retention': '🔄',
+      'Enable Growth': '🚀',
+      'Income': '💵',
+      'Expense': '💸',
+      'Digital Activity': '📱',
+      'Offset Account Indicator': '🏷️',
+      'Collections': '⚠️',
+      'Hardship Indicator': '🏥',
+      'Active Collections': '📋',
+      'Collections Count': '🔢',
+      'Collections Flag': '🚩',
+      'Mortgage': '🏠',
+      'Business Lending': '🏢',
+      'Everyday Banking': '🏦',
+      'Product Application Insights': '📋',
+      // Customer Interactions
+      'Customer Interaction': '💬',
+      'Branch Interaction': '🏦',
+      'CRM Interaction': '📞',
+      'Digital Interaction': '📱',
+      'Withdrawals': '💸',
+      'Deposits': '💰',
+      'Transfers': '🔄',
+      'Foreign Exchange': '🌐',
+      'Electronic Journal': '📋',
+      'Contact': '📞',
+      'Follow-up': '📩',
+      'Customer Digital Service Interactions': '📱',
+      'Customer Website Navigations': '🌐',
+      'Security and Authentications': '🔒',
+      'Account Management': '⚙️',
+      'Transaction Management': '💳',
+      'Financial Activities': '💵',
+      'Communication': '📨',
+      'Cheque Exchange': '📝',
+      'Overseas Fx': '🌍',
+      'FX Transactions': '💱',
+      'Calculator Navigations': '🧮',
+      'Product Selector': '🛒',
+      'Branch Navigation': '📍',
+      // Transaction Categorisation
+      'Transaction Categorisation': '💳',
+      'Transaction Categorisation ': '💳',
+      'Salary': '💰',
+      'Government payments': '🏛️',
+      'Investments & Interest': '📈',
+      'Loan deposit': '🏦',
+      'Other income': '💵',
+      'Insurance': '🛡️',
+      'Child support': '👶',
+      'Rental Income': '🏘️',
+      'Transport': '🚗',
+      'Fees & Charges': '💲',
+      'Withdrawals & Transfers': '🔄',
+      'Expenses & Payments': '💳',
+      'Financials': '🏦',
+      'Investments': '📊',
+      'Personal & Family': '👨‍👩‍👧‍👦',
+      'Home & Property': '🏠',
+      'Entertainment & Recreation': '🎭',
+      'Food & Beverage': '🍔',
+    };
+
+    function getIcon(d) {
+      if (ICON_MAP[d.data.name]) return ICON_MAP[d.data.name];
+      let node = d.parent;
+      while (node) {
+        if (ICON_MAP[node.data.name]) return ICON_MAP[node.data.name];
+        node = node.parent;
+      }
+      return '●';
+    }
+
+    function getStatus(d) {
+      return d.data.status || 'shipped';
+    }
+
+    function truncate(str, n) {
+      return str.length > n ? str.slice(0, n - 1) + '…' : str;
+    }
+
+    // ========================
+    // STATE
+    // ========================
+    let currentProduct = 'cc';
+    let root, selectedNode;
+    let linkGroup, nodeGroup;
+
+    // Read URL param
+    const urlParams = new URLSearchParams(window.location.search);
+    const productParam = urlParams.get('product');
+    if (productParam && PRODUCT_CONFIG[productParam]) {
+      currentProduct = productParam;
+    }
+
+    // ========================
+    // SVG SETUP
+    // ========================
+    const svg = d3.select('#tree-svg');
+    const width = window.innerWidth;
+    const height = window.innerHeight - 64;
+
+    const g = svg.append('g');
+    linkGroup = g.append('g').attr('class', 'links');
+    nodeGroup = g.append('g').attr('class', 'nodes');
+
+    const zoomBehavior = d3.zoom()
+      .scaleExtent([0.1, 4])
+      .on('zoom', (event) => g.attr('transform', event.transform));
+    svg.call(zoomBehavior);
+
+    const initialTransform = d3.zoomIdentity.translate(width / 2, 80).scale(0.85);
+    svg.call(zoomBehavior.transform, initialTransform);
+
+    const treeLayout = d3.tree().nodeSize([NODE_SPACING_X, NODE_SPACING_Y]);
+
+    function diagonal(s, d) {
+      return `M${s.x},${s.y + NODE_RADIUS}
+              C${s.x},${(s.y + d.y) / 2}
+               ${d.x},${(s.y + d.y) / 2}
+               ${d.x},${d.y - NODE_RADIUS}`;
+    }
+
+    // ========================
+    // LOAD PRODUCT
+    // ========================
+    function loadProduct(productKey) {
+      currentProduct = productKey;
+      const config = PRODUCT_CONFIG[productKey];
+
+      // Update URL without reload
+      const url = new URL(window.location);
+      url.searchParams.set('product', productKey);
+      window.history.replaceState({}, '', url);
+
+      // Update header
+      document.getElementById('header-title').textContent = config.name;
+      document.title = `${config.name} — Data Explorer`;
+
+      // Update welcome overlay
+      document.getElementById('welcome-icon').textContent = config.icon;
+      document.getElementById('welcome-title').textContent = config.name;
+      document.getElementById('welcome-sub').textContent = config.description + ' Click nodes to explore, zoom and pan to navigate.';
+
+      // Update product buttons
+      document.querySelectorAll('.product-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.product === productKey);
+      });
+
+      // Close panel
+      closePanel();
+
+      // Clear search
+      document.getElementById('search-input').value = '';
+
+      // Reset filter to All
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
+
+      // Build tree
+      root = d3.stratify()
+        .id(d => d.id)
+        .parentId(d => d.parentId)
+        (config.data);
+
+      // Stats
+      const allNodes = root.descendants();
+      const maxDepth = d3.max(allNodes, d => d.depth);
+      document.getElementById('stat-total').textContent = allNodes.length;
+      document.getElementById('stat-depth').textContent = maxDepth;
+
+      // Collapse beyond initial depth
+      root.descendants().forEach(d => {
+        d._children = null;
+        if (d.depth >= INITIAL_DEPTH && d.children) {
+          d._children = d.children;
+          d.children = null;
+        }
+      });
+
+      root.x0 = 0;
+      root.y0 = 0;
+
+      // Clear existing
+      linkGroup.selectAll('*').remove();
+      nodeGroup.selectAll('*').remove();
+
+      // Reset zoom
+      svg.transition().duration(300).call(zoomBehavior.transform, initialTransform);
+
+      // Render
+      update(root);
+    }
+
+    // ========================
+    // RENDER / UPDATE
+    // ========================
+    function update(source) {
+      treeLayout(root);
+
+      const nodes = root.descendants();
+      const links = root.links();
+
+      document.getElementById('stat-visible').textContent = nodes.length;
+
+      // ---- LINKS ----
+      const link = linkGroup.selectAll('path.link')
+        .data(links, d => d.target.data.id);
+
+      const linkEnter = link.enter().insert('path')
+        .attr('class', 'link')
+        .attr('d', () => {
+          const o = { x: source.x0 || 0, y: source.y0 || 0 };
+          return diagonal(o, o);
+        });
+
+      linkEnter.merge(link)
+        .transition().duration(TRANSITION_MS)
+        .attr('d', d => diagonal(d.source, d.target));
+
+      link.exit()
+        .transition().duration(TRANSITION_MS)
+        .attr('d', () => {
+          const o = { x: source.x, y: source.y };
+          return diagonal(o, o);
+        }).remove();
+
+      // ---- NODES ----
+      const node = nodeGroup.selectAll('g.node')
+        .data(nodes, d => d.data.id);
+
+      const nodeEnter = node.enter().append('g')
+        .attr('class', d => `node ${getStatus(d)}`)
+        .attr('transform', `translate(${source.x0 || 0},${source.y0 || 0})`)
+        .on('click', (event, d) => {
+          event.stopPropagation();
+          toggleNode(d);
+          showDetail(d);
+        })
+        .on('mouseenter', (event, d) => showTooltip(event, d))
+        .on('mousemove', (event) => moveTooltip(event))
+        .on('mouseleave', hideTooltip);
+
+      nodeEnter.append('circle').attr('r', 0);
+
+      nodeEnter.append('text')
+        .attr('class', 'icon')
+        .attr('y', 1)
+        .text(d => getIcon(d));
+
+      nodeEnter.append('text')
+        .attr('class', 'label')
+        .attr('y', NODE_RADIUS + 16)
+        .text(d => truncate(d.data.name, 22));
+
+      nodeEnter.append('text')
+        .attr('class', 'badge')
+        .attr('x', NODE_RADIUS - 4)
+        .attr('y', -(NODE_RADIUS - 4))
+        .style('fill', 'var(--text-muted)')
+        .style('font-size', '12px');
+
+      // UPDATE
+      const nodeUpdate = nodeEnter.merge(node);
+
+      nodeUpdate
+        .attr('class', d => `node ${getStatus(d)}`)
+        .transition().duration(TRANSITION_MS)
+        .attr('transform', d => `translate(${d.x},${d.y})`);
+
+      nodeUpdate.select('circle')
+        .transition().duration(TRANSITION_MS)
+        .attr('r', NODE_RADIUS);
+
+      nodeUpdate.select('.badge')
+        .text(d => {
+          if (d._children) return '+' + d._children.length;
+          if (d.children && d.children.length > 0) return '−';
+          return '';
+        });
+
+      nodeUpdate.select('.icon')
+        .text(d => getIcon(d));
+
+      // EXIT
+      const nodeExit = node.exit()
+        .transition().duration(TRANSITION_MS)
+        .attr('transform', `translate(${source.x},${source.y})`)
+        .remove();
+
+      nodeExit.select('circle').attr('r', 0);
+      nodeExit.select('.label').style('opacity', 0);
+      nodeExit.select('.icon').style('opacity', 0);
+
+      nodes.forEach(d => { d.x0 = d.x; d.y0 = d.y; });
+    }
+
+    function toggleNode(d) {
+      if (d.children) {
+        d._children = d.children;
+        d.children = null;
+      } else if (d._children) {
+        d.children = d._children;
+        d._children = null;
+      }
+      update(d);
+    }
+
+    // ========================
+    // DETAIL PANEL
+    // ========================
+    function showDetail(d) {
+      selectedNode = d;
+      const panel = document.getElementById('detail-panel');
+      const data = d.data;
+      const status = getStatus(d);
+
+      document.getElementById('panel-icon').textContent = getIcon(d);
+      document.getElementById('panel-name').textContent = data.name;
+      document.getElementById('panel-status-text').textContent = status.replace('-', ' ').toUpperCase();
+
+      const statusEl = document.getElementById('panel-status');
+      statusEl.className = 'panel-status ' + status;
+
+      document.getElementById('panel-desc').textContent = data.description || 'No description available.';
+
+      const techSection = document.getElementById('panel-tech');
+      const techDivider = document.getElementById('panel-tech-divider');
+      if (data.table || data.column) {
+        techSection.style.display = 'block';
+        techDivider.style.display = 'block';
+        document.getElementById('panel-table').textContent = data.table || '—';
+        document.getElementById('panel-column').textContent = data.column || '—';
+      } else {
+        techSection.style.display = 'none';
+        techDivider.style.display = 'none';
+      }
+
+      document.getElementById('panel-ddo').textContent = data.ddo || '—';
+
+      const childrenSection = document.getElementById('panel-children-section');
+      const childrenDivider = document.getElementById('panel-children-divider');
+      const allChildren = (d.children || d._children || []);
+      if (allChildren.length > 0) {
+        childrenSection.style.display = 'block';
+        childrenDivider.style.display = 'block';
+        document.getElementById('panel-children-title').textContent =
+          `Contains (${allChildren.length})`;
+        document.getElementById('panel-children').innerHTML = allChildren
+          .map(c => `<span class="panel-child-tag">${c.data.name}</span>`)
+          .join('');
+      } else {
+        childrenSection.style.display = 'none';
+        childrenDivider.style.display = 'none';
+      }
+
+      panel.classList.add('open');
+      document.getElementById('legend').classList.add('panel-open');
+    }
+
+    function closePanel() {
+      document.getElementById('detail-panel').classList.remove('open');
+      document.getElementById('legend').classList.remove('panel-open');
+      selectedNode = null;
+    }
+
+    svg.on('click', () => closePanel());
+
+    // ========================
+    // TOOLTIP
+    // ========================
+    function showTooltip(event, d) {
+      const tip = document.getElementById('tooltip');
+      tip.textContent = d.data.name;
+      tip.classList.add('visible');
+    }
+    function moveTooltip(event) {
+      const tip = document.getElementById('tooltip');
+      tip.style.left = (event.clientX + 16) + 'px';
+      tip.style.top = (event.clientY - 8) + 'px';
+    }
+    function hideTooltip() {
+      document.getElementById('tooltip').classList.remove('visible');
+    }
+
+    // ========================
+    // SEARCH
+    // ========================
+    document.getElementById('search-input').addEventListener('input', function() {
+      const query = this.value.toLowerCase().trim();
+
+      nodeGroup.selectAll('g.node').each(function(d) {
+        const el = d3.select(this);
+        if (query === '') {
+          el.classed('dimmed', false).classed('search-match', false);
+        } else {
+          const match = d.data.name.toLowerCase().includes(query) ||
+                       (d.data.description && d.data.description.toLowerCase().includes(query));
+          el.classed('dimmed', !match);
+          el.classed('search-match', match);
+        }
+      });
+
+      linkGroup.selectAll('path.link').each(function() {
+        const el = d3.select(this);
+        if (query === '') {
+          el.style('stroke-opacity', null);
+        } else {
+          el.style('stroke-opacity', 0.08);
+        }
+      });
+    });
+
+    // ========================
+    // FILTERS
+    // ========================
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const filter = this.dataset.filter;
+
+        nodeGroup.selectAll('g.node').each(function(d) {
+          const el = d3.select(this);
+          if (filter === 'all') {
+            el.classed('dimmed', false);
+          } else {
+            el.classed('dimmed', getStatus(d) !== filter);
+          }
+        });
+      });
+    });
+
+    // ========================
+    // PRODUCT SELECTOR
+    // ========================
+    document.querySelectorAll('.product-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        loadProduct(this.dataset.product);
+      });
+    });
+
+    // ========================
+    // ZOOM CONTROLS
+    // ========================
+    function zoomIn() {
+      svg.transition().duration(300).call(zoomBehavior.scaleBy, 1.4);
+    }
+    function zoomOut() {
+      svg.transition().duration(300).call(zoomBehavior.scaleBy, 0.7);
+    }
+    function resetZoom() {
+      svg.transition().duration(500).call(zoomBehavior.transform, initialTransform);
+    }
+
+    // ========================
+    // WELCOME OVERLAY
+    // ========================
+    function dismissWelcome() {
+      document.getElementById('welcome').classList.add('hidden');
+    }
+
+    // ========================
+    // INIT
+    // ========================
+    loadProduct(currentProduct);
+  </script>
+  <script src="js/auth-gate.js"></script>
+</body>
+</html>

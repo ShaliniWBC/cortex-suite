@@ -1,0 +1,1642 @@
+const cortexData = [
+    {
+        "id":  "cc001",
+        "parentId":  null,
+        "name":  "Customer Cortex",
+        "description":  "Customer Cortex gives a holistic view of a customer and is the primary enterprise data product that will provide a comprehensive set of features, scores and attributes that can be used to personalise customer experience.",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc002",
+        "parentId":  "cc001",
+        "name":  "Core Profile",
+        "description":  "To understand who the customers are, split across brands, digital activities",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc003",
+        "parentId":  "cc001",
+        "name":  "Financial Profile",
+        "description":  "Income, expense, and liability patterns for each of the customers",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc004",
+        "parentId":  "cc001",
+        "name":  "Product Profile",
+        "description":  "To understand which products do the customers buy, split across FDPs",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc005",
+        "parentId":  "cc001",
+        "name":  "Risk Profile",
+        "description":  "Risk patterns for each of the customers, Insights and Indicators",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc006",
+        "parentId":  "cc002",
+        "name":  "Segmentations",
+        "description":  "Different Customer Segmentations",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc007",
+        "parentId":  "cc002",
+        "name":  "Customer Insights",
+        "description":  "Customer Related Insights",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc008",
+        "parentId":  "cc003",
+        "name":  "Customer Insights",
+        "description":  "Customer Related Insights",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc009",
+        "parentId":  "cc003",
+        "name":  "Product Insights",
+        "description":  "Product Related Insights",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc011",
+        "parentId":  "cc004",
+        "name":  "Product Insights",
+        "description":  "Product Related Insights",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc012",
+        "parentId":  "cc005",
+        "name":  "Customer Insights",
+        "description":  "Customer Related Insights",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc013",
+        "parentId":  "cc005",
+        "name":  "Product Insights",
+        "description":  "Product Related Insights",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc014",
+        "parentId":  "cc006",
+        "name":  "Generational Segments",
+        "description":  "Generation wise segmentation e.g. Millennials (MILNL), Generation Z (GENZ) etc.",
+        "iconPath":  null,
+        "table":  "EDP001_CUST",
+        "column":  "gener_segmnt_type_cd",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc015",
+        "parentId":  "cc006",
+        "name":  "Age Grouping Band",
+        "description":  "Age wise segmentation e.g. 25-34, 45-54 etc.",
+        "iconPath":  null,
+        "table":  "EDP001_CUST",
+        "column":  "age_band_cd",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc016",
+        "parentId":  "cc006",
+        "name":  "Fin Resiliency Score",
+        "description":  "Financial Resiliency Score",
+        "iconPath":  null,
+        "table":  "EDP001_CUST",
+        "column":  "fin_resiliency_segmnt_cd",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc017",
+        "parentId":  "cc006",
+        "name":  "Tenure with Bank",
+        "description":  "Tenure with bank wise segmentation - Code/Band for Relationship/Tenure with the bank e.g. 1-2 years, 5-10 years etc.",
+        "iconPath":  null,
+        "table":  "EDP001_CUST",
+        "column":  "cust_rlshp_band_cd",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc018",
+        "parentId":  "cc006",
+        "name":  "Source/Brand Segments",
+        "description":  "Brand wise segmentation - Code to determine the sourcing brand e.g. WBC, SGB etc.",
+        "iconPath":  null,
+        "table":  "EDP001_CUST",
+        "column":  "brnd_silo_cd",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc019",
+        "parentId":  "cc006",
+        "name":  "Customer Type",
+        "description":  "Customer type wise segmentation - Code to determine the customer type e.g. Individual, Organization etc.",
+        "iconPath":  null,
+        "table":  "EDP001_CUST",
+        "column":  "party_subtype_cd",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc023",
+        "parentId":  "cc007",
+        "name":  "Digital Activity",
+        "description":  "Digital activity wise segmentation",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc024",
+        "parentId":  "cc007",
+        "name":  "Offset Account Indicator",
+        "description":  "Flag for Offset Account",
+        "iconPath":  null,
+        "table":  "edp001_cust_insight, where cust_insight_type_cd = \u0027CUST_OFFSET_IND\u0027",
+        "column":  "cust_insight_val",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc025",
+        "parentId":  "cc007",
+        "name":  "Predictive Insights",
+        "description":  "AI/ML Model Scores",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc026",
+        "parentId":  "cc023",
+        "name":  "Active in Last 90 Days",
+        "description":  "Flag for digital activity in last 90 days",
+        "iconPath":  null,
+        "table":  "EDP001_CUST_INSIGHT",
+        "column":  "DIGITAL_ACTIVE_LAST_90D",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc027",
+        "parentId":  "cc025",
+        "name":  "Cross Sell",
+        "description":  "Models used for Cross Sell",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc028",
+        "parentId":  "cc025",
+        "name":  "Retention",
+        "description":  "Models used for Retention",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc029",
+        "parentId":  "cc025",
+        "name":  "Enable Growth",
+        "description":  "Models used to enable Growth",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc030",
+        "parentId":  "cc027",
+        "name":  "WBC Mybank Cross Sell Model",
+        "description":  "WBC Mybank Cross Sell Model",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_MBANK_X_V2",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc031",
+        "parentId":  "cc027",
+        "name":  "SGB Consumer Credit Cards Cross sell with Pre-approved or Non-Preapproved offers",
+        "description":  "This model predicts the likelihood that SGB consumer customers with pre-approved or non-pre-approved offers will open new Credit Card in the second month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_CON_CC_PA_NPA_XS",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc032",
+        "parentId":  "cc027",
+        "name":  "SGB Consumer Credit Cards Reward and Non-reward Cross sell",
+        "description":  "This model predicts the likelihood that a Credit Card opened by a SGB consumer customer is a Reward Card",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_CON_CC_RWD_NRWD_XS",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc033",
+        "parentId":  "cc027",
+        "name":  "SGB Consumer Credit Card Cross Sell Model",
+        "description":  "This model predicts the likelihood that SGB consumer customers will open new Credit Card in the second month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_CON_CC_XS",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc034",
+        "parentId":  "cc027",
+        "name":  "WBC Credit Card Cross sell",
+        "description":  "This model predicts the likelihood that WBC consumer customers will open Generic Consumer Credit Card in the second month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_CCALLGEN_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc035",
+        "parentId":  "cc027",
+        "name":  "WBC Altitude Black Credit Card Cross Sell",
+        "description":  "This model predicts the likelihood that WBC consumer customers will open \u0027Altitude Black\u0027 Credit Card in the second month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_CCALTBLK_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc036",
+        "parentId":  "cc027",
+        "name":  "WBC Altitude Platinum Credit Card Cross Sell",
+        "description":  "This model predicts the likelihood that WBC customers will open Altitude Platinum Credit Card in the second month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_CCALTPLAT_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc037",
+        "parentId":  "cc027",
+        "name":  "WBC Altitude Credit Card Cross Sell",
+        "description":  "WBC Altitude Credit Card Cross Sell",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_CCALT_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc038",
+        "parentId":  "cc027",
+        "name":  "WBC Flex Credit Card Cross Sell",
+        "description":  "WBC Flex Credit Card Cross Sell",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_CCFLEX_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc039",
+        "parentId":  "cc027",
+        "name":  "WBC Low Fee Credit Card Cross Sell",
+        "description":  "WBC Low Fee Credit Card Cross Sell",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_CCLOWFEE_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc040",
+        "parentId":  "cc027",
+        "name":  "WBC Lite Credit Card Cross Sell",
+        "description":  "This model predicts the likelihood that WBC consumer customers will open new \u0027Lite\u0027 Credit Card in the second month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_CCLITE_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc041",
+        "parentId":  "cc027",
+        "name":  "WBC Low Rate Credit Card Cross sell",
+        "description":  "This model predicts the likelihood that WBC consumer customers will open \u0027Low Rate\u0027 Credit Card in the second month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_CCLOWRATE_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc042",
+        "parentId":  "cc027",
+        "name":  "SGB Transaction Account cross sell model",
+        "description":  "To predict likelihood that a customer who are likely to take up transaction accounts",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_TRAN_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc043",
+        "parentId":  "cc027",
+        "name":  "WBC Choice Cross Sell",
+        "description":  "WBC Choice Cross Sell",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_CHOICE_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc044",
+        "parentId":  "cc027",
+        "name":  "WBC Consumer Transaction Cross sell",
+        "description":  "This model predicts the likelihood that a WBC consumer customer will open Transaction account",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_CON_TRAN_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc045",
+        "parentId":  "cc027",
+        "name":  "SGB Home Loan Customers IPL Cross sell Model",
+        "description":  "This model predicts the likelihood of a SGB Home Loan customer will open an Investment Property Loan in the second month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_HL_CUST_IPL_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc046",
+        "parentId":  "cc027",
+        "name":  "SGB Investment Property Loan Cross sell",
+        "description":  "SGB Investment Property Loan Cross sell",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "SGB_IPL_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc047",
+        "parentId":  "cc027",
+        "name":  "SGB Owner Occupied Home Loan Cross sell",
+        "description":  "This model predicts the likelihood that a SGB consumer customer will open Owner Occupied Home Loan in the third month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "SGB_OOHL_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc048",
+        "parentId":  "cc027",
+        "name":  "WBC Investment Property Loan Cross sell",
+        "description":  "This model predicts the likelihood that WBC customers who currently do not hold Investment Property Loans will open Investment Property Loans in the next two months.",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_IPL_X_V3",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc049",
+        "parentId":  "cc027",
+        "name":  "WBC IPL Mortgage Cross Sell Model",
+        "description":  "This model predicts the likelihood of a WBC consumer will open IPL Mortgage after two month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_IPLXSELL_X_V2",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc050",
+        "parentId":  "cc027",
+        "name":  "WBC Owner Occupied Home Loan Cross sell",
+        "description":  "The model predicts the likelihood that WBC customers who currently do not hold Owner Occupied Home Loans will open Owner Occupied Homeloans in the third month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_OOHL_X_V3",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc051",
+        "parentId":  "cc027",
+        "name":  "SGB SME Business Savings Cross sell",
+        "description":  "This model predicts the likelihood that a SGB SME customer (Relationship Managed SME or Branch Managed SME) will open Business Savings products",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_SME_BUS_SAV_XS",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc052",
+        "parentId":  "cc027",
+        "name":  "WBC Business Cash Reserve and Bonus Cross Sell for PBB",
+        "description":  "WBC Business Cash Reserve and Bonus Cross Sell for PBB",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_BCRB_XS_PBB",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc053",
+        "parentId":  "cc027",
+        "name":  "WBC SME Business Lending Cross sell",
+        "description":  "WBC SME Business Lending Cross sell",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_SME_BUS_LEND_XS",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc054",
+        "parentId":  "cc027",
+        "name":  "WBC SME Business Overdraft Cross sell",
+        "description":  "This model predicts the likelihood that a WBC SME customer will open Business Overdraft in the third month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_SME_BUS_OVERDRAFT_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc055",
+        "parentId":  "cc027",
+        "name":  "WBC SME Business Products Cross sell",
+        "description":  "This model predicts the likelihood that a WBC SME customer will open a Business Product in the second month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_SME_BUS_PROD_XS",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc056",
+        "parentId":  "cc027",
+        "name":  "WBC SME Business Savings Cross sell",
+        "description":  "This model predicts the likelihood that WBC SME customers will open Business Savings in the 2nd month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_SME_BUS_SAV_XS",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc057",
+        "parentId":  "cc027",
+        "name":  "WBC SME Foreign Exchange Cross sell",
+        "description":  "This model predicts the likelihood that a WBC SME customer will open that account in the next two months.",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_SME_FX_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc058",
+        "parentId":  "cc027",
+        "name":  "WBC SME Merchant Card Not Present Cross sell",
+        "description":  "This model predicts the likelihood that WBC SME customers will open a Card Not Present Merchant product in the second month.",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_SME_MERCH_CNP_XS",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc059",
+        "parentId":  "cc027",
+        "name":  "WBC SME Merchant Card Present Cross sell",
+        "description":  "This model predicts the likelihood that WBC SME customers will open a Card Present Merchant product in the second month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_SME_MERCH_CP_XS",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc060",
+        "parentId":  "cc027",
+        "name":  "WBC SME Merchant (Card Present) Cross sell",
+        "description":  "This model predicts the likelihood that WBC SME customers will open Card Present Merchant product in the 2nd month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_SME_MERCH_XS",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc061",
+        "parentId":  "cc027",
+        "name":  "WBC SME Term Deposit Cross sell",
+        "description":  "This model predicts the likelihood that WBC SME customers will open Term Deposit in the 2nd month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_SME_TD_XS",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc062",
+        "parentId":  "cc027",
+        "name":  "WBC SME Equipment Finance Cross sell",
+        "description":  "This model predicts the likelihood that WBC SME customers will open WEF in the 2nd month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_SME_WEF_XS",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc063",
+        "parentId":  "cc027",
+        "name":  "SGB Unsecured PL Cross sell",
+        "description":  "This model predicts the likelihood that SGB consumer customers will open Unsecured Personal Loan in the second month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_UPL_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc064",
+        "parentId":  "cc027",
+        "name":  "WBC Flexiloan Cross sell",
+        "description":  "This model predicts the likelihood that WBC consumer customers will open Flexiloan in the second month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_FLEXILOAN2_X_V2",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc065",
+        "parentId":  "cc027",
+        "name":  "WBC Unsecured PL Cross sell",
+        "description":  "This model predicts the likelihood that a WBC consumer customer will open Unsecured Personal Loan in the second month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_UPL_X_V1",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc066",
+        "parentId":  "cc027",
+        "name":  "WBC Consumer Life Savings Cross sell",
+        "description":  "This model perdicts the likelihood that WBC consumer customers will open Life Savings product",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_CON_LIFE_SAV_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc067",
+        "parentId":  "cc027",
+        "name":  "WBC Consumer Reward Saver Cross sell",
+        "description":  "WBC Consumer Reward Saver Cross sell",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_CON_RSAV_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc068",
+        "parentId":  "cc027",
+        "name":  "WBC Consumer Term Deposit Cross sell",
+        "description":  "This model predicts the likelihood that WBC consumer customers who currently do not hold Term Deposit will open Term Deposit in the second month.",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_CON_TD_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc069",
+        "parentId":  "cc027",
+        "name":  "WBC Micro SME Home Loan Cross Sell Model",
+        "description":  "WBC Micro SME Home Loan Cross Sell Model",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_Bus_HL_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc070",
+        "parentId":  "cc027",
+        "name":  "WBC MICRO SME Business Overdraft Cross Sell Model",
+        "description":  "This model predicts the likelihood of a WBC Micro SME customer to open Business Overdraft facility in three months",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_MSME_BUS_OVERDRAFT_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc071",
+        "parentId":  "cc027",
+        "name":  "WBC MICRO SME Business Credit Card Cross sell",
+        "description":  "This model predicts the likelihood that WBC Micro SME customers will take up Business Credit Cards in the next two months",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_MSME_CC_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc072",
+        "parentId":  "cc027",
+        "name":  "WBC Micro SME Merchant Cross sell",
+        "description":  "This model predicts the likelihood that a WBC Micro SME customer will open that account in the next two months.",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_MSME_MERCHANT_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc073",
+        "parentId":  "cc028",
+        "name":  "RRB Digital Activity Reengagement Model",
+        "description":  "RRB Digital Activity Reengagement Model",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_DIG_REENGAGEMENT",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc074",
+        "parentId":  "cc028",
+        "name":  "RRB Digital Retention Model",
+        "description":  "RRB Digital Retention Model",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_DIGRETAIN_R",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc075",
+        "parentId":  "cc028",
+        "name":  "WBC Digital Activity Reengagement Model",
+        "description":  "WBC Digital Activity Reengagement Model",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_DIG_REENGAGEMENT",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc076",
+        "parentId":  "cc028",
+        "name":  "WBC Digital Event Card Reissue",
+        "description":  "To predict the likelihood of the customers who re-issue their own Westpac Consumer Credit Card/Debit card self service digital platform the month after the latency",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_DIGEVENT_CARD_REISSUE",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc077",
+        "parentId":  "cc028",
+        "name":  "WBC Digital Retention Model",
+        "description":  "WBC Digital Retention Model",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_DIGRETAIN_R",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc078",
+        "parentId":  "cc028",
+        "name":  "WBC Consumer Transaction Retention Model",
+        "description":  "To predict the likelihood that WBC consumer customers will close their Transaction accounts in three months",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_TRAN_R",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc079",
+        "parentId":  "cc028",
+        "name":  "WBC External Refinance",
+        "description":  "This model predicts the likelihood that WBC consumer customers will refinance their mortgages to another bank.",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_EXTREF_R",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc080",
+        "parentId":  "cc028",
+        "name":  "WBC First Party External Refinance",
+        "description":  "To predict WBC first party mortgage customers who are likely to externally refinance their mortages in the third month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_FIRSTPARTY_EXTREF_R",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc081",
+        "parentId":  "cc028",
+        "name":  "WBC Home Loan Redraw Model",
+        "description":  "This model predicts the likelihood of a WBC mortgage customer to make a redraw of greater than $5k.",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_HL_REDRAW_R",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc082",
+        "parentId":  "cc028",
+        "name":  "WBC IPL External Refinance Model",
+        "description":  "To predict the likelihood an existing IPL mortgage customer refinance externally their loan in 3 months time.",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_IPL_EXTREF_R_V2",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc083",
+        "parentId":  "cc028",
+        "name":  "WBC OOHL External Refinance Model",
+        "description":  "To predict the likelihood an existing OOHL mortgage customer refinance externally their loan in 3 months time.",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_OOHL_EXTREF_R_V2",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc084",
+        "parentId":  "cc028",
+        "name":  "WBC SME Business Transaction/Overdraft retention",
+        "description":  "This model predicts the likelihood that WBC SME customers will close their Business Transaction or Business Overdraft in the second month.",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_SME_BUSTRAN_XS",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc085",
+        "parentId":  "cc028",
+        "name":  "WBC Esaver Retention Model",
+        "description":  "This model predicts the likelihood of a Westpac eSaver customer to close their accounts",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_CON_ESAVER_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc086",
+        "parentId":  "cc028",
+        "name":  "WBC Term Deposit Retention",
+        "description":  "This model predicts the likelihood that WBC customers will close their Term Deposit without renewal",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_TD_R",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc087",
+        "parentId":  "cc029",
+        "name":  "RRB Card Events Propensity Model on Card_Lost Stolen Event",
+        "description":  "Likelihood prediction of customers who currently own RRB Consumer/Business Visa Credit/Debit Card to get into card_lost_stolen card event in the month after latency.",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_CARDEVENT_CARD_LOST_STOLEN",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc088",
+        "parentId":  "cc029",
+        "name":  "RRB CARD EVENT CARD ON HOLD",
+        "description":  "Likelihood prediction of customers who currently own RRB Consumer/Business Visa Credit/Debit Card to get into card_on_hold card event in the month after latency.",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_CARDEVENT_CARD_ON_HOLD",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc089",
+        "parentId":  "cc029",
+        "name":  "SGB MyEDB Flipper Model",
+        "description":  "To predict customers who flip between myEDB and non-myEDB status twice in the next 12 months",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_MYEDB_FLIPPER_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc090",
+        "parentId":  "cc029",
+        "name":  "SGB MyEDB Gain",
+        "description":  "To predict non-myEDB customers who are likely to upgrade to myEDB",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_MYEDB_GAIN_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc091",
+        "parentId":  "cc029",
+        "name":  "WBC Customer Delinquency score",
+        "description":  "Logic: 1 - (1 - SCORE_1)*(1 - SCORE_2)*(1 - SCORE_3) (DECIMAL(7,6)) AS SCORE score_1 = score from HL delinquency modelscore_2 = score from CC delinquency modelscore_3 = score from PL delinquency model",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_CUST_DELINQ",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc092",
+        "parentId":  "cc029",
+        "name":  "WBC Digital Rego Model",
+        "description":  "This model predicts the likelihood that a WBC customer who has not registered with Online Banking currently will register Online Banking in the second month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_DIG_REGO_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc093",
+        "parentId":  "cc029",
+        "name":  "WBC Digital Event Card Lost/Stolen",
+        "description":  "This model predicts the likelihood that WBC customers use a digital channel to report their card lost or stolen.",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_DIGEVENT_CARD_LOST_STOLEN",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc094",
+        "parentId":  "cc029",
+        "name":  "WBC Digital Event Card On Hold",
+        "description":  "This model predicts the likelihood that WBC customers use a digital channel to put their card on hold.",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_DIGEVENT_CARD_ON_HOLD",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc095",
+        "parentId":  "cc029",
+        "name":  "WBC Digital Wallet Enrolment",
+        "description":  "to predict the likelihood of the customers enrol into digital wallet (Apple Pay)",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_DIGITAL_WALLET_ENROLMENT",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc096",
+        "parentId":  "cc029",
+        "name":  "WBC MyEDB Flipper Model",
+        "description":  "To predict customers who flip between myEDB and non-myEDB status twice in the next 12 months.",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_MYEDB_FLIPPER_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc097",
+        "parentId":  "cc029",
+        "name":  "WBC MyEDB Gain",
+        "description":  "To predict non-myEDB customers who are likely to upgrade to myEDB",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_MYEDB_GAIN_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc098",
+        "parentId":  "cc029",
+        "name":  "WBC MyEDB Loss",
+        "description":  "To predict existing myEDB customers who are likely to downgrade to non-myEDB",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_MYEDB_LOSS_R",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc099",
+        "parentId":  "cc029",
+        "name":  "SGB Credit Card Balance Transfer",
+        "description":  "This model predicts the likelihood that SGB customers will take balance transfer on their credit cards in the third month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_CCBT_R",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc100",
+        "parentId":  "cc029",
+        "name":  "WBC Home Loan Application Model",
+        "description":  "This model predicts the likelihood that a Westpac customers will apply for a Home Loan.",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_HL_APP_DO",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc101",
+        "parentId":  "cc029",
+        "name":  "WBC HLS Investment property loan Model",
+        "description":  "This model predicts the likelihood that an existing mortgage customer taking up an IPL HL three months later",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_HLS_IPL_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc102",
+        "parentId":  "cc029",
+        "name":  "WBC HLS Owner Occupier Home loan Model",
+        "description":  "This model predicts the likelihood that an existing mortgage customer taking up an OOHL three months later",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_HLS_OOHL_X",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc103",
+        "parentId":  "cc029",
+        "name":  "WBC Business Recommendation",
+        "description":  "This model predicts the likelihood that a WBC SME customer will take up a Buisiness product",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_BUS_PROD_REC",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc104",
+        "parentId":  "cc029",
+        "name":  "WBC SME Business Lending Top up model",
+        "description":  "This model predicts the likelihood of a WBC SME customer will top up Business lending loan products by $50,000 or more",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_SME_BUS_LEND_TUP",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc105",
+        "parentId":  "cc029",
+        "name":  "WBC Unsecured PL Approval",
+        "description":  "This model predicts the likelihood that a WBC consumer customer will be approved for a UPL",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_UPL_APPROVAL",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc106",
+        "parentId":  "cc008",
+        "name":  "Income",
+        "description":  "Income related attributes",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc107",
+        "parentId":  "cc008",
+        "name":  "Expense",
+        "description":  "Expense related attributes",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc108",
+        "parentId":  "cc009",
+        "name":  "Expense",
+        "description":  "Expense related attributes",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc109",
+        "parentId":  "cc106",
+        "name":  "Income in Last 12 Months",
+        "description":  "Income related attributes for last 12 months",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc110",
+        "parentId":  "cc106",
+        "name":  "Income in Last 1 Month",
+        "description":  "Income related attributes for last 1 month",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc111",
+        "parentId":  "cc107",
+        "name":  "Expense in Last 12 Months",
+        "description":  "Expense related attributes for last 12 months",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc112",
+        "parentId":  "cc107",
+        "name":  "Expense in Last 1 Month",
+        "description":  "Expense related attributes for last 1 month",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc113",
+        "parentId":  "cc108",
+        "name":  "Expense in Last 12 Months",
+        "description":  "Expense related attributes for last 12 months",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc114",
+        "parentId":  "cc108",
+        "name":  "Expense in Last 1 Month",
+        "description":  "Expense related attributes for last 1 month",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc115",
+        "parentId":  "cc109",
+        "name":  "Overall",
+        "description":  "Overall income attribute for last 12 months",
+        "iconPath":  null,
+        "table":  "edp001_cust_fin_profl",
+        "column":  "income_lst_12mth_amt",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc116",
+        "parentId":  "cc109",
+        "name":  "Salary",
+        "description":  "Salary income attribute for last 12 months",
+        "iconPath":  null,
+        "table":  "edp001_cust_fin_profl",
+        "column":  "income_slry_lst_12mth_amt",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc117",
+        "parentId":  "cc109",
+        "name":  "Rental",
+        "description":  "Rental income attribute for last 12 months",
+        "iconPath":  null,
+        "table":  "edp001_cust_fin_profl",
+        "column":  "income_rentl_lst_12mth_amt",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc118",
+        "parentId":  "cc109",
+        "name":  "Government Payments",
+        "description":  "Government Payments income attribute for last 12 months",
+        "iconPath":  null,
+        "table":  "edp001_cust_fin_profl",
+        "column":  "income_govt_paymt_lst_12mth_amt",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc119",
+        "parentId":  "cc109",
+        "name":  "Other",
+        "description":  "Other income attribute for last 12 months",
+        "iconPath":  null,
+        "table":  "edp001_cust_fin_profl",
+        "column":  "income_othr_lst_12mth_amt",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc120",
+        "parentId":  "cc110",
+        "name":  "Overall",
+        "description":  "Overall income attribute for last 1 month",
+        "iconPath":  null,
+        "table":  "edp001_cust_fin_profl",
+        "column":  "income_lst_1mth_amt",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc121",
+        "parentId":  "cc110",
+        "name":  "Salary",
+        "description":  "Salary income attribute for last 1 month",
+        "iconPath":  null,
+        "table":  "edp001_cust_fin_profl",
+        "column":  "income_slry_lst_1mth_amt",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc122",
+        "parentId":  "cc110",
+        "name":  "Rental",
+        "description":  "Rental income attribute for last 1 month",
+        "iconPath":  null,
+        "table":  "edp001_cust_fin_profl",
+        "column":  "income_rentl_lst_1mth_amt",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc123",
+        "parentId":  "cc110",
+        "name":  "Government Payments",
+        "description":  "Government Payments income attribute for last 1 month",
+        "iconPath":  null,
+        "table":  "edp001_cust_fin_profl",
+        "column":  "income_govt_paymt_lst_1mth_amt",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc124",
+        "parentId":  "cc110",
+        "name":  "Other",
+        "description":  "Other income attribute for last 1 month",
+        "iconPath":  null,
+        "table":  "edp001_cust_fin_profl",
+        "column":  "income_othr_lst_1mth_amt",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc125",
+        "parentId":  "cc111",
+        "name":  "Overall",
+        "description":  "Overall expense attribute for last 12 months",
+        "iconPath":  null,
+        "table":  "edp001_cust_fin_profl",
+        "column":  "expen_lst_12mth_amt",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc126",
+        "parentId":  "cc111",
+        "name":  "Basic",
+        "description":  "Basic expense attribute for last 12 months",
+        "iconPath":  null,
+        "table":  "edp001_cust_fin_profl",
+        "column":  "expen_basic_lst_12mth_amt",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc127",
+        "parentId":  "cc111",
+        "name":  "Fixed",
+        "description":  "Fixed expense attribute for last 12 months",
+        "iconPath":  null,
+        "table":  "edp001_cust_fin_profl",
+        "column":  "expen_fixed_lst_12mth_amt",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc128",
+        "parentId":  "cc112",
+        "name":  "Overall",
+        "description":  "Overall expense attribute for last 1 month",
+        "iconPath":  null,
+        "table":  "edp001_cust_fin_profl",
+        "column":  "expen_lst_1mth_amt",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc129",
+        "parentId":  "cc112",
+        "name":  "Basic",
+        "description":  "Basic expense attribute for last 1 month",
+        "iconPath":  null,
+        "table":  "edp001_cust_fin_profl",
+        "column":  "expen_basic_lst_1mth_amt",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc130",
+        "parentId":  "cc112",
+        "name":  "Fixed",
+        "description":  "Fixed expense attribute for last 1 month",
+        "iconPath":  null,
+        "table":  "edp001_cust_fin_profl",
+        "column":  "expen_fixed_lst_1mth_amt",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc131",
+        "parentId":  "cc113",
+        "name":  "Mortgage",
+        "description":  "Mortgage product related attribute for last 12 months",
+        "iconPath":  null,
+        "table":  "edp001_cust_fin_profl",
+        "column":  "expen_mortg_lst_12mth_amt",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc132",
+        "parentId":  "cc113",
+        "name":  "Credit Card",
+        "description":  "Credit Card expense attribute for last 12 months",
+        "iconPath":  null,
+        "table":  "edp001_cust_fin_profl",
+        "column":  "expen_cr_card_lst_12mth_amt",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc133",
+        "parentId":  "cc114",
+        "name":  "Mortgage",
+        "description":  "Mortgage product related attribute for last 1 month",
+        "iconPath":  null,
+        "table":  "edp001_cust_fin_profl",
+        "column":  "expen_mortg_lst_1mth_amt",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc134",
+        "parentId":  "cc114",
+        "name":  "Credit Card",
+        "description":  "Credit Card expense attribute for last 1 month",
+        "iconPath":  null,
+        "table":  "edp001_cust_fin_profl",
+        "column":  "expen_cr_card_lst_1mth_amt",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc135",
+        "parentId":  "cc011",
+        "name":  "Predictive Insights",
+        "description":  "AI/ML Model Scores",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc136",
+        "parentId":  "cc135",
+        "name":  "Mortgage",
+        "description":  "Models applicable to Mortgage",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc137",
+        "parentId":  "cc135",
+        "name":  "Business Lending",
+        "description":  "Models applicable to Business Lending",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc138",
+        "parentId":  "cc135",
+        "name":  "Everyday Banking",
+        "description":  "Models applicable to Everyday Banking",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc139",
+        "parentId":  "cc136",
+        "name":  "SGB Home Loan Delinqunency Model",
+        "description":  "This model predicts the likelihood that a SGB Home Loan customer will be delinquent in the third month.",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_HL_DELINQ",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc140",
+        "parentId":  "cc136",
+        "name":  "SGB Home Loan Redraw activation Model",
+        "description":  "This model predicts the likelihood of a SGB Home Loan customer to active or register for Redraw",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_HL_REDRAW_ACTIVATE_R",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc141",
+        "parentId":  "cc136",
+        "name":  "SGB Home Loan Redraw Model",
+        "description":  "This model predicts the likelihood of a SGB Home Loan customer to make a redraw of greater than $3000.",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_HL_REDRAW_R",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc142",
+        "parentId":  "cc136",
+        "name":  "WBC Home Loan Delinquency Model",
+        "description":  "This model predicts the likelihood that a WBC Home Loan customer will be delinquent in the third month",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_HL_DELINQ",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc143",
+        "parentId":  "cc136",
+        "name":  "WBC IPL Mortgage Credit Limit Top Up model",
+        "description":  "This model predicts the likelihood of Investment Property Loan (IPL) Mortgage customers will top up their credit limit amount by $20,000 or more.",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_IPL_CLTU_R_V2",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc144",
+        "parentId":  "cc136",
+        "name":  "WBC OOHL Mortgage Credit Limit Top up Model",
+        "description":  "This model predicts the likelihood of Owner Occupied Home Loans (OOHL) Mortgage customers will top up their credit limit amount by $20,000 or more",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_OOHL_CLTU_R_V2",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc145",
+        "parentId":  "cc137",
+        "name":  "SGB SME Business Transaction Hard \u0026 Soft Closure Retention Model",
+        "description":  "SGB SME Business Transaction Hard \u0026 Soft Closure Retention Model",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_BUSTRAN_HSCL_R",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc146",
+        "parentId":  "cc137",
+        "name":  "SGB SME Business Transaction /OD Retention",
+        "description":  "SGB SME Business Transaction /OD Retention",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_SME_BUS_TRAN_R",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc147",
+        "parentId":  "cc137",
+        "name":  "WBC SME Business Transaction/Overdraft Retention",
+        "description":  "This model predicts the likelihood that WBC SME customers will close their Business Transaction or Business Overdraft in the second month.",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_SME_BUSTRAN_XS",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc148",
+        "parentId":  "cc138",
+        "name":  "SGB Transaction Account Closure Model",
+        "description":  "SGB Transaction Account Closure Model",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_TRAN_CLOSED_R",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc149",
+        "parentId":  "cc138",
+        "name":  "SGB Transaction Account Dormancy Model",
+        "description":  "SGB Transaction Account Dormancy Model",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_TRAN_DORMANT_R",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc150",
+        "parentId":  "cc138",
+        "name":  "SGB Transaction Account Retention",
+        "description":  "SGB Transaction Account Retention",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_TRAN_R",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc151",
+        "parentId":  "cc138",
+        "name":  "WBC Consumer Transaction Choice Retention",
+        "description":  "WBC Consumer Transaction Choice Retention",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_CHOICE_R",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc152",
+        "parentId":  "cc138",
+        "name":  "SBG Consumer Transaction/Savings Accounts Estatement Opt-In Model",
+        "description":  "SBG Consumer Transaction/Savings Accounts Estatement Opt-In Model",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "S_CON_TRAN_SAV_ESTATEMENT_O",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc153",
+        "parentId":  "cc138",
+        "name":  "WBC Esaver Rentention Model",
+        "description":  "WBC Esaver Rentention Model",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_ESAV_CONS_R",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc154",
+        "parentId":  "cc138",
+        "name":  "WBC Reward Saver Retention Model",
+        "description":  "This model predicts the likelihood of Westpac Reward Saver customers to close their accounts in the third month.",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_RSAV_CONS_R",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc155",
+        "parentId":  "cc138",
+        "name":  "WBC Consumer Transaction Saving Estatement Opt-in model single acct holder",
+        "description":  "This model predict the likelihood of the customers (Single Account Holder) who currently own Consumer Transaction/Savings to subscribe to e-statement",
+        "iconPath":  null,
+        "table":  "edp001_analytical_model_lov",
+        "column":  "W_CON_TRAN_SAV_ESTATE_O",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc156",
+        "parentId":  "cc012",
+        "name":  "Collections",
+        "description":  "Collections related insights",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc157",
+        "parentId":  "cc013",
+        "name":  "Mortgage",
+        "description":  "Mortgage product related insights",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc158",
+        "parentId":  "cc156",
+        "name":  "Active Collections",
+        "description":  "Insight for Active Collections",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc159",
+        "parentId":  "cc156",
+        "name":  "Collections Count",
+        "description":  "Insight for Collections Count",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc160",
+        "parentId":  "cc157",
+        "name":  "Collections Flag",
+        "description":  "Flag for Collections",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc161",
+        "parentId":  "cc157",
+        "name":  "Hardship Indicator",
+        "description":  "Indicator for Hardship",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc162",
+        "parentId":  "cc158",
+        "name":  "Indicator for Active Collection",
+        "description":  "Flag for Active Collection",
+        "iconPath":  null,
+        "table":  "edp001_cust_insight, where cust_insight_type_cd = \u0027COLLECTIONS_ACTIVE\u0027",
+        "column":  "cust_insight_val",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc163",
+        "parentId":  "cc159",
+        "name":  "Total Number of Collections Done",
+        "description":  "Total count of Collections",
+        "iconPath":  null,
+        "table":  "edp001_cust_insight, where cust_insight_type_cd = \u0027COLL_AGG_TOT_COUNT\u0027",
+        "column":  "cust_insight_val",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc164",
+        "parentId":  "cc160",
+        "name":  "Active Collection in Mortgage",
+        "description":  "Flag for Active Collection in Mortgage",
+        "iconPath":  null,
+        "table":  "edp001_cust_insight, where cust_insight_type_cd = \u0027COLLECTIONS_MRTG\u0027",
+        "column":  "cust_insight_val",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc165",
+        "parentId":  "cc161",
+        "name":  "Current Hardship Category",
+        "description":  "Flag for Hardship in Mortgage",
+        "iconPath":  null,
+        "table":  "edp001_cust_insight, where cust_insight_type_cd = \u0027HARDSP_IND_MRTG\u0027",
+        "column":  "cust_insight_val",
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc166",
+        "parentId":  "cc011",
+        "name":  "Product Application Insights",
+        "description":  "Application level insights",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc167",
+        "parentId":  "cc166",
+        "name":  "Mortgage",
+        "description":  "Application level insights for Mortgage",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    },
+    {
+        "id":  "cc168",
+        "parentId":  "cc166",
+        "name":  "Business Lending",
+        "description":  "Application level insights for Business Lending",
+        "iconPath":  null,
+        "table":  null,
+        "column":  null,
+        "ddo":  "Consumer CDO"
+    }
+];
