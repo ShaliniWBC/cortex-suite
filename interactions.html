@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Interactions (EDP006) | Customer Cortex Suite</title>
+  <link rel="icon" type="image/png" href="assets/Cortex Fevicon.png">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* === DEEP-DIVE PAGE STYLES === */
+
+    .page-hero {
+      padding: 80px 0 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .page-hero-breadcrumb {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+    .page-hero-breadcrumb a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+    .page-hero-breadcrumb a:hover { text-decoration: underline; }
+    .page-hero-title {
+      font-size: 40px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .page-hero-edp {
+      font-size: 14px;
+      color: var(--teal);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .page-hero-desc {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 700px;
+      line-height: 1.7;
+    }
+
+    /* === CHANNEL PROFILES === */
+    .profiles-section { padding: 64px 0; }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .profile-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.2s ease;
+      cursor: default;
+    }
+    .profile-card:hover {
+      border-color: rgba(0,188,212,0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .profile-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .profile-card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .profile-card-icon.teal { background: rgba(0,188,212,0.15); }
+    .profile-card-icon.amber { background: rgba(255,152,0,0.15); }
+    .profile-card-icon.red { background: rgba(218,23,16,0.15); }
+
+    .profile-card h4 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .profile-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .profile-card-outcome {
+      font-size: 13px;
+      color: var(--teal);
+      font-style: italic;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 12px;
+    }
+    .profile-card-status {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--amber);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 12px;
+    }
+
+    /* Backlog card styling */
+    .profile-card.backlog {
+      opacity: 0.45;
+      border-style: dashed;
+      border-color: rgba(255,255,255,0.08);
+    }
+    .profile-card.backlog:hover {
+      opacity: 0.65;
+      border-color: rgba(255,255,255,0.15);
+      transform: none;
+      box-shadow: none;
+    }
+    .backlog-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.06);
+      padding: 2px 8px;
+      border-radius: 8px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    .profile-card-attrs {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 12px 0;
+    }
+    .profile-card-attrs li {
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding: 3px 0;
+    }
+    .profile-card-attrs li::before {
+      content: "· ";
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .profiles-note {
+      margin-top: 24px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-style: italic;
+      padding: 16px 20px;
+      background: rgba(0,188,212,0.06);
+      border-left: 3px solid var(--teal);
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* === USE CASES SECTION === */
+    .usecases-section { padding: 64px 0; }
+
+    .usecase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .usecase-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .usecase-card-lob {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+    .usecase-card h4 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    .usecase-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* === ACCESS SECTION === */
+    .access-section { padding: 64px 0; }
+
+    .access-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .access-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+    .access-card-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .access-card h4 {
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+    .access-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .page-hero-title { font-size: 28px; }
+      .hub-grid { grid-template-columns: 1fr; }
+      .access-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== NAVIGATION ====== -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-brand">
+      <span class="nav-logo">Cortex</span>
+      <span class="nav-title">Customer Cortex Suite</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html" target="_top">Home</a></li>
+      <li><a href="#profiles">Channels</a></li>
+      <li><a href="#usecases">Use Cases</a></li>
+      <li><a href="tree-view.html?product=ci" target="_top">Data Explorer</a></li>
+    </ul>
+    <a href="mailto:Shalini.gangadharan@westpac.com.au?subject=Cortex%20Suite%20-%20Customer%20Interactions%20Enquiry&body=Hi%20Cortex%20Team%2C%0A%0AI'd%20like%20to%20learn%20more%20about%20Customer%20Interactions%20(EDP006).%0A%0A" class="nav-cta" target="_top">Talk to the Cortex Team</a>
+    <button class="nav-mobile-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </nav>
+
+  <main style="padding-top: var(--nav-height);">
+
+    <!-- ====== 1. HERO ====== -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-breadcrumb">
+          <a href="index.html" target="_top">Customer Cortex Suite</a> / Customer Interactions
+        </div>
+        <p class="page-hero-edp">EDP006</p>
+        <h1 class="page-hero-title">Customer Interactions</h1>
+        <p class="page-hero-desc">A consolidated view of every customer interaction across all channels. Understanding WHY customers are engaging, WHAT they're doing, and HOW they prefer to interact, enabling better customer experience and stronger relationships.</p>
+      </div>
+    </section>
+
+    <hr class="divider-gradient">
+
+    <!-- ====== 2. CHANNEL PROFILES ====== -->
+    <section id="profiles" class="profiles-section section">
+      <div class="container">
+        <p class="section-label">What's Inside</p>
+        <h2 class="section-title">3 Live Channels. 3 More on the Roadmap.</h2>
+        <p class="section-subtitle">Each channel profile captures a different dimension of how customers interact with Westpac. Together, they build a complete picture of engagement across digital, physical, and assisted channels.</p>
+
+        <div class="hub-grid">
+
+          <!-- Digital -->
+          <div class="profile-card">
+            <div class="profile-card-header">
+              <div class="profile-card-icon teal">🌐</div>
+              <h4>Digital</h4>
+            </div>
+            <p>Captures granular customer activity across digital channels including authentication, account updates, transaction management, and communications.</p>
+            <p class="profile-card-outcome">Tailored digital experiences and proactive support based on individual interaction behaviours</p>
+          </div>
+
+          <!-- Website Navigation -->
+          <div class="profile-card">
+            <div class="profile-card-header">
+              <div class="profile-card-icon teal">🖱️</div>
+              <h4>Website Navigation</h4>
+            </div>
+            <p>Captures customer journeys across key website tools including contact pages, calculators, product selectors, and branch locators.</p>
+            <p class="profile-card-outcome">Dynamic content and product recommendations based on navigation behaviour and service interest</p>
+          </div>
+
+          <!-- Branch -->
+          <div class="profile-card">
+            <div class="profile-card-header">
+              <div class="profile-card-icon amber">🏦</div>
+              <h4>Branch</h4>
+            </div>
+            <p>Captures detailed customer activity across withdrawals, deposits, transfers, foreign exchange, and electronic journal entries.</p>
+            <p class="profile-card-outcome">Tailored branch experiences and offers based on individual transaction patterns and service needs</p>
+          </div>
+
+          <!-- ATM (Backlog) -->
+          <div class="profile-card backlog">
+            <div class="profile-card-header">
+              <div class="profile-card-icon amber">🏧</div>
+              <h4>ATM <span class="backlog-badge">Backlog</span></h4>
+            </div>
+            <p>Account Enquiries and ATM Transactions.</p>
+            <p class="profile-card-status">Capability available but not yet consumed</p>
+          </div>
+
+          <!-- CRM (Backlog) -->
+          <div class="profile-card backlog">
+            <div class="profile-card-header">
+              <div class="profile-card-icon amber">📞</div>
+              <h4>CRM <span class="backlog-badge">Backlog</span></h4>
+            </div>
+            <p>Upcoming banker appointments, completed banker appointments, and outcomes.</p>
+            <p class="profile-card-status">Capability ready in CI, but currently no consumers</p>
+          </div>
+
+          <!-- Customer Experience / CEE (Backlog) -->
+          <div class="profile-card backlog">
+            <div class="profile-card-header">
+              <div class="profile-card-icon amber">📣</div>
+              <h4>Customer Experience (CEE) <span class="backlog-badge">Backlog</span></h4>
+            </div>
+            <p>Captures marketing outbound communications.</p>
+            <p class="profile-card-status">Capability ready in CI, dependency on AEP (source)</p>
+          </div>
+
+        </div>
+
+        <p class="profiles-note">API available for CI and currently consumed by Beta version of Digital Banker to consume website navigation interactions data.</p>
+      </div>
+    </section>
+
+    <hr class="divider-gradient">
+
+    <!-- ====== 3. WHERE IT'S USED (LOB Use Cases) ====== -->
+    <section id="usecases" class="usecases-section section">
+      <div class="container">
+        <p class="section-label">Where It's Used</p>
+        <h2 class="section-title">Customer Interactions in Action</h2>
+        <p class="section-subtitle">Customer Interactions data is powering engagement and retention strategies across Westpac. Here's how teams are using it.</p>
+
+        <div class="usecase-grid">
+          <div class="usecase-card">
+            <p class="usecase-card-lob">Customer Engagement</p>
+            <h4>Digital Banker Activity Feed</h4>
+            <p>Feeds the Digital Banker Activity Feed with Appointments, Follow-Ups, Referrals, and Service Calls in one view. Integrated via advanced API since Sept 2024.</p>
+          </div>
+          <div class="usecase-card">
+            <p class="usecase-card-lob">Customer Engagement</p>
+            <h4>Banker Attribution: Mobile First</h4>
+            <p>Power BI dashboard measuring pro-digital sales and service behaviour using Cortex interaction data.</p>
+          </div>
+          <div class="usecase-card">
+            <p class="usecase-card-lob">Mortgages</p>
+            <h4>External Refinance</h4>
+            <p>Digital behaviour flags track early warning signs like downloading account summaries, used as input to ML refinance models.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider-gradient">
+
+    <!-- ====== 4. TECHNICAL REFERENCE & ACCESS ====== -->
+    <section id="access" class="access-section section">
+      <div class="container">
+        <p class="section-label">Go Deeper</p>
+        <h2 class="section-title">Explore the Data or Talk to Us</h2>
+
+        <div class="access-grid">
+          <div class="access-card">
+            <div class="access-card-icon">🌳</div>
+            <h4>Data Explorer</h4>
+            <p>Browse every attribute, table, and field in Customer Interactions interactively.</p>
+            <a href="tree-view.html?product=ci" class="btn btn-sm btn-secondary" target="_top" style="margin-top: 16px;">Open Data Explorer →</a>
+          </div>
+          <div class="access-card">
+            <div class="access-card-icon">📋</div>
+            <h4>Business Rules</h4>
+            <p>Full documentation of how each channel profile is built, including source systems and transformation logic.</p>
+            <a href="#" class="btn btn-sm btn-ghost" style="margin-top: 16px;">View on Confluence</a>
+          </div>
+          <div class="access-card">
+            <div class="access-card-icon">💬</div>
+            <h4>Talk to Us</h4>
+            <p>Have a use case in mind? Bring us your problem statement and we'll explore how Interactions can help.</p>
+            <a href="mailto:Shalini.gangadharan@westpac.com.au?subject=Cortex%20Suite%20-%20Customer%20Interactions%20Enquiry&body=Hi%20Cortex%20Team%2C%0A%0AI'd%20like%20to%20explore%20how%20Customer%20Interactions%20(EDP006)%20can%20help%20my%20division.%0A%0A" class="btn btn-sm btn-primary" target="_top" style="margin-top: 16px;">Start a Conversation →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <span class="nav-logo" style="font-size: 16px; margin-bottom: 12px; display: block;">Cortex</span>
+          <p style="font-size: 14px; max-width: 300px;">Westpac's Customer Cortex Suite. Powering AI-driven customer insights across every line of business.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Products</h4>
+          <a href="cortex.html" target="_top">Customer Cortex (EDP001)</a>
+          <a href="interactions.html" target="_top">Customer Interactions (EDP006)</a>
+          <a href="transcat.html" target="_top">Transaction Categorisation (EDP004)</a>
+          <a href="tree-view.html" target="_top">Interactive Data Explorer</a>
+        </div>
+
+      </div>
+      <div class="footer-bottom">
+        <span>Westpac Group | Customer Cortex Suite</span>
+        <span>AI Services · Data Digital & AI Division</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Ask Cortex FAB (Coming Soon) -->
+  <div class="ask-cortex-fab" aria-label="Ask Cortex — Coming Soon">
+    <span class="ask-cortex-fab-icon">✦</span>
+    Ask Cortex
+    <span class="ask-cortex-fab-badge">Coming Soon</span>
+    <div class="ask-cortex-fab-tooltip">
+      <p>An AI agent that answers questions about Cortex data attributes, business rules, and use cases. Currently in development.</p>
+    </div>
+  </div>
+
+  <script src="js/navigation.js"></script>
+  <script src="js/auth-gate.js"></script>
+
+</body>
+</html>
